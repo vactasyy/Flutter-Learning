@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_basic_layout/main.dart';
+import 'package:flutter_basic_layout/screens/home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../login/login_page.dart';// pastikan import home screen
+import '../../screens/login/login_page.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});

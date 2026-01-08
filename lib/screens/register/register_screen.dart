@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_basic_layout/components/Register/button_section.dart';
-import 'package:flutter_basic_layout/components/Register/footer_section.dart';
-import 'package:flutter_basic_layout/components/Register/form_section.dart';
-import 'package:flutter_basic_layout/components/Register/header_section.dart';
+import 'package:flutter_basic_layout/components/register/button_section.dart';
+import 'package:flutter_basic_layout/components/register/footer_section.dart';
+import 'package:flutter_basic_layout/components/register/form_section.dart';
+import 'package:flutter_basic_layout/components/register/header_section.dart';
 
 class RegisterPage extends StatelessWidget {
   const RegisterPage({super.key});

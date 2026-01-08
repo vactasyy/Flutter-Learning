@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_basic_layout/login/login_page.dart';
+import 'package:flutter_basic_layout/screens/login/login_page.dart';
 
 class FooterSection extends StatelessWidget {
   const FooterSection({super.key});
