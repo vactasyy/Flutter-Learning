@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_basic_layout/auth/auth_service.dart';
+import 'package:flutter_basic_layout/services/auth/auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'form_login.dart';
 

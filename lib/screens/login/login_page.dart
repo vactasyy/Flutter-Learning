@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_basic_layout/components/Login/button_login.dart';
-import 'package:flutter_basic_layout/components/Login/footer_login.dart';
-import 'package:flutter_basic_layout/components/Login/form_login.dart';
-import 'package:flutter_basic_layout/components/Login/header_login.dart';
+import 'package:flutter_basic_layout/components/login/button_login.dart';
+import 'package:flutter_basic_layout/components/login/footer_login.dart';
+import 'package:flutter_basic_layout/components/login/form_login.dart';
+import 'package:flutter_basic_layout/components/login/header_login.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
