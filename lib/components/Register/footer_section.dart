@@ -28,7 +28,7 @@ class FooterSection extends StatelessWidget {
               'Login',
               style: TextStyle(
                 color: Colors.blue,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
           ),

@@ -28,7 +28,8 @@ class FooterLogin extends StatelessWidget {
               'Sign Up',
               style: TextStyle(
                 color: Colors.blue,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
+
               ),
             ),
           ),

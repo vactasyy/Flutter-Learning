@@ -9,35 +9,54 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
+      body: Container(
+        color: const Color(0xFF161C2A),
+        child: SafeArea(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const HeaderLogin(),
-                const SizedBox(height: 24),
+                const SizedBox(height: 32),
 
-                const FormLoginSection(),
-                const SizedBox(height: 24),
+                // 🔹 FORM CARD
+                Container(
+                  child: const FormLoginSection(),
+                ),
 
-                // const ForgotPasswordPage(),
-                // const SizedBox(height: 8,),
+                const SizedBox(height: 12),
 
-                const Center(child: ButtonLogin()),
-                const SizedBox(height: 24),
-
-                // Divider
-                const Row(
-                  children: [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8),
-                      child: Text('Or sign in with'),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {},
+                    child: const Text('Forgot Password?',
+                    style: TextStyle(
+                      color: Colors.blue
                     ),
-                    Expanded(child: Divider()),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+                const ButtonLogin(),
+                const SizedBox(height: 32),
+
+                Row(
+                  children: [
+                    const Expanded(child: Divider()),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        'OR CONTINUE WITH',
+                        style: theme.textTheme.labelSmall,
+                      ),
+                    ),
+                    const Expanded(child: Divider()),
                   ],
                 ),
 
@@ -51,4 +70,3 @@ class LoginPage extends StatelessWidget {
     );
   }
 }
-

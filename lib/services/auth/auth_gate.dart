@@ -11,14 +11,13 @@ class AuthGate extends StatelessWidget {
     return StreamBuilder<AuthState>(
       stream: Supabase.instance.client.auth.onAuthStateChange,
       builder: (context, snapshot) {
-        final session = snapshot.data?.session;
+        final session =
+            Supabase.instance.client.auth.currentSession;
 
-        // Jika user login → HomeScreen
         if (session != null) {
           return const HomeScreen();
         }
 
-        // Jika tidak ada session → LoginPage
         return const LoginPage();
       },
     );

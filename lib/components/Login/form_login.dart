@@ -18,13 +18,13 @@ class _FormLoginSectionState extends State<FormLoginSection> {
         TextField(
           controller: FormLoginSection.emailController,
           decoration: const InputDecoration(
-            labelText: 'Email',
+            labelText: 'Email Address',
+            hintText: 'name@example.com',
             border: OutlineInputBorder(),
-            suffixIcon: Icon(Icons.email),
           ),
           
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 32),
         TextField(
           controller: FormLoginSection.passwordController,
           obscureText: true,

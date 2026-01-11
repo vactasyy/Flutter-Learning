@@ -8,17 +8,30 @@ class HeaderLogin extends StatelessWidget {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Welcome Back!',
-        style: TextStyle(
-          fontSize: 24,
+        Center(
+          child: Icon(Icons.image,
+          size: 80,),
         ),
+        SizedBox(height: 16,),
+        Center(
+          child: Text('Welcome Back',
+          style: TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+          ),
         ),
 
-        Text('Start your Flutter jorney today',
-        style: TextStyle(
-          fontSize: 14,
-          fontStyle: FontStyle.italic,
-        ),
+        Center(
+          child: Text('Enter your details to continue your\nlearning journey',
+          textAlign: TextAlign.center,  
+          style: TextStyle(
+            fontSize: 16,
+            fontStyle: FontStyle.normal,
+            color: Colors.grey,
+          ),
+          ),
         ),
       ],
 

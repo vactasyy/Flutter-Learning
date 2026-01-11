@@ -90,6 +90,10 @@ class _ButtonSectionState extends State<ButtonSection> {
       height: 48,
       child: ElevatedButton(
         onPressed: _loading ? null : _register,
+        style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        ),
         child: _loading
             ? const SizedBox(
                 width: 20,

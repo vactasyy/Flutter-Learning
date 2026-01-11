@@ -9,32 +9,26 @@ class RegisterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
+      body: Container(
+        color: const Color(0xFF161C2A),
+        child: SafeArea(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 🔙 Custom Back (tanpa AppBar)
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  alignment: Alignment.centerLeft,
-                  icon: const Icon(Icons.arrow_back),
-                  onPressed: () => Navigator.pop(context),
-                ),
-
-                const SizedBox(height: 8),
                 const HeaderSection(),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  child: const FormSection(),
+                ),
                 const SizedBox(height: 24),
-
-                const FormSection(),
-                const SizedBox(height: 24),
-
-                const Center(child: ButtonSection()),
-                const SizedBox(height: 24),
-
+                const ButtonSection(),
+                const SizedBox(height: 32),
                 const FooterSection(),
               ],
             ),
