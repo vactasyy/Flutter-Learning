@@ -17,7 +17,13 @@ class HeaderSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: 4),
-        Text('Start your Flutter journey today.'),
+        Text('Start your Flutter journey today.',
+        style: TextStyle(
+            fontSize: 16,
+            fontStyle: FontStyle.normal,
+            color: Color(0xFFB0B0B0),
+          ),
+        ),
       ],
     );
   }

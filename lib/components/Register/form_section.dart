@@ -13,14 +13,21 @@ class FormSection extends StatefulWidget {
 }
 
 class _FormSectionState extends State<FormSection> {
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // 🔹 EMAIL
         const Text(
           'Email Address',
-          style: TextStyle(fontWeight: FontWeight.w500),
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
+          ),
         ),
         const SizedBox(height: 8),
         TextField(
@@ -34,34 +41,64 @@ class _FormSectionState extends State<FormSection> {
         ),
         const SizedBox(height: 18),
 
+        // 🔹 PASSWORD
         const Text(
           'Password',
-          style: TextStyle(fontWeight: FontWeight.w500),
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
+          ),
         ),
         const SizedBox(height: 8),
         TextField(
           controller: FormSection.passwordController,
-          obscureText: true,
-          decoration: const InputDecoration(
+          obscureText: _obscurePassword,
+          decoration: InputDecoration(
             hintText: 'Enter your password',
-            border: OutlineInputBorder(),
-            suffixIcon: Icon(Icons.visibility_off),
+            border: const OutlineInputBorder(),
+            suffixIcon: IconButton(
+              icon: Icon(
+                _obscurePassword
+                    ? Icons.visibility_off
+                    : Icons.visibility,
+              ),
+              onPressed: () {
+                setState(() {
+                  _obscurePassword = !_obscurePassword;
+                });
+              },
+            ),
           ),
         ),
         const SizedBox(height: 18),
 
+        // 🔹 CONFIRM PASSWORD
         const Text(
           'Confirm Password',
-          style: TextStyle(fontWeight: FontWeight.w500),
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
+          ),
         ),
         const SizedBox(height: 8),
         TextField(
           controller: FormSection.confirmPasswordController,
-          obscureText: true,
-          decoration: const InputDecoration(
+          obscureText: _obscureConfirmPassword,
+          decoration: InputDecoration(
             hintText: 'Confirm your password',
-            border: OutlineInputBorder(),
-            suffixIcon: Icon(Icons.visibility_off),
+            border: const OutlineInputBorder(),
+            suffixIcon: IconButton(
+              icon: Icon(
+                _obscureConfirmPassword
+                    ? Icons.visibility_off
+                    : Icons.visibility,
+              ),
+              onPressed: () {
+                setState(() {
+                  _obscureConfirmPassword = !_obscureConfirmPassword;
+                });
+              },
+            ),
           ),
         ),
       ],

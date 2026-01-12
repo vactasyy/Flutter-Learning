@@ -12,8 +12,16 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
+      backgroundColor: const Color(0xFF161C2A),
+
       appBar: AppBar(
-        title: const Text('Modul 2: Flutter UI Thinking'),
+        title: const Text(
+          'Studi Kasus',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
@@ -27,63 +35,54 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              theme.colorScheme.primary.withOpacity(0.9),
-              theme.colorScheme.background,
+
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 32),
+
+              Text(
+                'Welcome 👋',
+                style: theme.textTheme.headlineLarge,
+              ),
+
+              const SizedBox(height: 8),
+
+              Text(
+                'You are successfully logged in.',
+                style: theme.textTheme.bodyMedium,
+              ),
+
+              const SizedBox(height: 32),
+
+              // 🔹 Surface Card
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  color: theme.colorScheme.surface,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.dashboard,
+                      color: theme.colorScheme.secondary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'This is your home dashboard area',
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 32),
-
-                Text(
-                  'Welcome 👋',
-                  style: theme.textTheme.headlineLarge,
-                ),
-                const SizedBox(height: 8),
-
-                Text(
-                  'You are successfully logged in.',
-                  style: theme.textTheme.bodyMedium,
-                ),
-
-                const SizedBox(height: 32),
-
-                // 🔹 Example Surface Card
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surface,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.dashboard,
-                        color: theme.colorScheme.secondary,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          'This is your home dashboard area',
-                          style: theme.textTheme.bodyLarge,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),

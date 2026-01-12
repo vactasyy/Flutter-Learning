@@ -13,7 +13,7 @@ class FooterLogin extends StatelessWidget {
           const Text(
             'Don\'t have an account? ',
             style: TextStyle(
-              color: Colors.grey,
+              color: Color(0xFFB0B0B0),
             ),
           ),
           GestureDetector(

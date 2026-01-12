@@ -15,28 +15,30 @@ class _ButtonLoginState extends State<ButtonLogin> {
   bool _loading = false;
 
   Future<void> _login() async {
-    final email = FormLoginSection.emailController.text.trim();
-    final password = FormLoginSection.passwordController.text.trim();
+  final email = FormLoginSection.emailController.text.trim();
+  final password = FormLoginSection.passwordController.text.trim();
 
-    if (email.isEmpty || password.isEmpty) {
-      _showError('Email dan password wajib diisi');
-      return;
-    }
-
-    setState(() => _loading = true);
-
-    try {
-      await _auth.signInWithEmailPassword(email, password);
-      // ✅ AuthGate akan otomatis redirect
-    } on AuthException catch (e) {
-      _showError(e.message);
-    } catch (_) {
-      _showError('Terjadi kesalahan, silakan coba lagi');
-    } finally {
-      if (!mounted) return;
-      setState(() => _loading = false);
-    }
+  if (email.isEmpty || password.isEmpty) {
+    _showError('Email dan password wajib diisi');
+    return;
   }
+
+  setState(() => _loading = true);
+
+  try {
+    await _auth.signInWithEmailPassword(email, password);
+
+    // AuthGate akan otomatis redirect
+  } on AuthException catch (e) {
+    _showError(e.message);
+  } catch (_) {
+    _showError('Terjadi kesalahan, silakan coba lagi');
+  } finally {
+    if (!mounted) return;
+    setState(() => _loading = false);
+  }
+}
+
 
   void _showError(String message) {
     if (!mounted) return;

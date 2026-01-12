@@ -5,14 +5,17 @@ class HeaderLogin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Center(
-          child: Icon(Icons.image,
-          size: 80,),
+          child: Image.asset(
+            'images/logo.png',
+            width: 80,
+            height: 80,
+            fit: BoxFit.contain,
+          ),
         ),
-        SizedBox(height: 16,),
         Center(
           child: Text('Welcome Back',
           style: TextStyle(
@@ -23,13 +26,13 @@ class HeaderLogin extends StatelessWidget {
           ),
         ),
 
-        Center(
-          child: Text('Enter your details to continue your\nlearning journey',
+        const Center(
+          child: Text('Enter your details below to continue your\nlearning journey',
           textAlign: TextAlign.center,  
           style: TextStyle(
             fontSize: 16,
             fontStyle: FontStyle.normal,
-            color: Colors.grey,
+            color: Color(0xFFB0B0B0),
           ),
           ),
         ),

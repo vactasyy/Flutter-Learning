@@ -9,54 +9,70 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
-      body: Container(
-        color: const Color(0xFF161C2A),
-        child: SafeArea(
-          child: SingleChildScrollView(
+      backgroundColor: const Color(0xFF161C2A),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const HeaderLogin(),
-                const SizedBox(height: 32),
+                const SizedBox(height: 42),
 
-                // 🔹 FORM CARD
-                Container(
-                  child: const FormLoginSection(),
-                ),
-
+                // Form login tanpa parameter
+                const FormLoginSection(),
                 const SizedBox(height: 12),
 
+                // Forgot Password
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
-                    onPressed: () {},
-                    child: const Text('Forgot Password?',
-                    style: TextStyle(
-                      color: Colors.blue
-                    ),
+                    onPressed: () {
+                      // TODO: tambahkan navigasi ke halaman forgot password
+                      // Navigator.push(context, MaterialPageRoute(builder: (_) => ForgotPasswordPage()));
+                      print("Forgot Password clicked");
+                    },
+                    child: const Text(
+                      'Forgot Password?',
+                      style: TextStyle(
+                        color: Colors.blue,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 ),
+                const SizedBox(height: 24),
 
-                const SizedBox(height: 16),
-                const ButtonLogin(),
-                const SizedBox(height: 32),
+                const Center(child: ButtonLogin()),
+                const SizedBox(height: 24),
 
+                // Divider
                 Row(
                   children: [
-                    const Expanded(child: Divider()),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(
-                        'OR CONTINUE WITH',
-                        style: theme.textTheme.labelSmall,
+                    Expanded(
+                      child: Divider(
+                        color: const Color(0xFFB0B0B0),
+                        thickness: 0.4,
                       ),
                     ),
-                    const Expanded(child: Divider()),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        'OR CONTINUE WITH',
+                        style: TextStyle(
+                          color: Color(0xFFB0B0B0),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Divider(
+                        color: const Color(0xFFB0B0B0),
+                        thickness: 0.4,
+                      ),
+                    ),
                   ],
                 ),
 

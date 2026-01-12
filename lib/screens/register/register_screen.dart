@@ -9,29 +9,30 @@ class RegisterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
-      body: Container(
-        color: const Color(0xFF161C2A),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const HeaderSection(),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  child: const FormSection(),
-                ),
-                const SizedBox(height: 24),
-                const ButtonSection(),
-                const SizedBox(height: 32),
-                const FooterSection(),
-              ],
-            ),
+      backgroundColor: const Color(0xFF161C2A),
+
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const HeaderSection(),
+              const SizedBox(height: 16),
+
+              // 🔹 FORM CARD
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: const FormSection(),
+              ),
+
+              const SizedBox(height: 24),
+              const ButtonSection(),
+              const SizedBox(height: 32),
+              const FooterSection(),
+            ],
           ),
         ),
       ),
